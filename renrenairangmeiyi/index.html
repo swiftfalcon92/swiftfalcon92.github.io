@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人人爱_人人爱公益互助社区_人人爱志愿服务平台</title>
+<meta name="description" content="人人爱是面向城市的公益互助社区，连接志愿者、街道与爱心商户，提供人人爱公益项目、人人爱志愿服务报名与人人爱暖心故事。">
+<meta name="keywords" content="人人爱,人人爱公益,人人爱志愿服务,公益互助社区,城市公益平台">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f7b6c;
+  --brand-dark:#0a5a4f;
+  --brand-light:#dff3ee;
+  --accent:#e86a4a;
+  --accent-light:#fdeae4;
+  --ink:#1d2a2f;
+  --ink-soft:#4a5c63;
+  --line:#d9e4e1;
+  --bg:#f7fbfa;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(15,123,108,.10);
+  --shadow-hover:0 14px 34px rgba(15,123,108,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+::selection{background:var(--brand-light);color:var(--brand-dark);}
+.container{width:min(1180px,92vw);margin:0 auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;font-weight:800;color:var(--brand-dark);letter-spacing:.02em;}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .9rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-dark);}
+.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.main-nav a{font-size:.96rem;font-weight:600;color:var(--ink-soft);padding:.35rem 0;border-bottom:2px solid transparent;}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--brand-dark);border-bottom-color:var(--brand);}
+.nav-cta{
+  background:var(--accent);color:#fff !important;padding:.5rem 1rem;border-radius:999px;
+  font-weight:700;border-bottom:none !important;
+}
+.nav-cta:hover{background:#cf5636;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0f7b6c 0%,#159a88 55%,#1fb09b 100%);
+  color:#fff;padding:5.5rem 0 4.5rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(232,106,74,.35),transparent 46%),
+             radial-gradient(circle at 12% 84%,rgba(255,255,255,.16),transparent 42%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;}
+.hero-badge{
+  display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:.3rem .9rem;border-radius:999px;font-size:.85rem;letter-spacing:.08em;margin-bottom:1.1rem;
+}
+.hero h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.25;margin:0 0 1rem;font-weight:800;}
+.hero h1 span{color:#ffe2d7;}
+.hero p{font-size:clamp(1rem,1.5vw,1.12rem);color:rgba(255,255,255,.93);max-width:36rem;}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem;}
+.btn{
+  display:inline-block;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;font-size:1rem;
+  cursor:pointer;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.22);color:var(--brand-dark);}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);color:#fff;}
+.hero-card{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);
+  border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(8px);
+}
+.hero-card h2{font-size:1.05rem;margin:0 0 1rem;color:#fff;font-weight:700;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.hero-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;}
+.hero-stats strong{display:block;font-size:1.5rem;font-weight:800;color:#ffe2d7;}
+.hero-stats small{color:rgba(255,255,255,.86);font-size:.82rem;}
+
+/* Section base */
+section{padding:4.2rem 0;}
+.section-head{text-align:center;max-width:46rem;margin:0 auto 2.6rem;}
+.section-head h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin:0 0 .7rem;font-weight:800;color:var(--brand-dark);}
+.section-head p{margin:0;color:var(--ink-soft);font-size:1.02rem;}
+.eyebrow{display:inline-block;color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.8rem;margin-bottom:.5rem;}
+
+/* About */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.about-img img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.about h2{font-size:clamp(1.5rem,2.6vw,2rem);color:var(--brand-dark);margin:0 0 1rem;}
+.about p{color:inherit;margin:0 0 1rem;}
+.fact-list{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.7rem;}
+.fact-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem;color:var(--ink-soft);}
+.fact-list li::before{content:"";flex:0 0 10px;height:10px;margin-top:.55rem;border-radius:50%;background:var(--accent);}
+
+/* Filters */
+.programs{background:var(--bg);}
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;}
+.filter-btn{
+  border:1.5px solid var(--line);background:var(--white);color:var(--ink-soft);
+  padding:.5rem 1.15rem;border-radius:999px;cursor:pointer;font-size:.92rem;font-weight:600;
+  transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:var(--brand-light);}
+.card-img{position:relative;overflow:hidden;}
+.card-img img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s;}
+.card:hover .card-img img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;left:.8rem;top:.8rem;background:var(--brand);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
+.card-body h3{margin:0;font-size:1.08rem;color:var(--ink);}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);}
+.card-meta small{color:var(--ink-soft);font-size:.82rem;}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.32rem;background:var(--accent-light);color:#b5472b;
+  border:0;border-radius:999px;padding:.32rem .75rem;font-size:.84rem;font-weight:700;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.like-btn:hover{background:#fbd9cf;transform:scale(1.05);}
+.like-btn.is-liked{background:var(--accent);color:#fff;}
+
+/* Search */
+.search-wrap{max-width:520px;margin:0 auto 2rem;position:relative;}
+.search-input{
+  width:100%;padding:.85rem 1.2rem .85rem 2.9rem;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--white);font-size:1rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(15,123,108,.12);outline:none;}
+.search-icon{position:absolute;left:1.05rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--brand);}
+.search-hint{text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:.8rem;min-height:1.4rem;}
+.empty-state{
+  text-align:center;padding:2.5rem 1rem;color:var(--ink-soft);background:var(--white);
+  border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* Steps */
+.steps{background:var(--brand-light);}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;}
+.step{
+  background:var(--white);border-radius:var(--radius);padding:1.6rem 1.4rem;
+  border:1px solid var(--line);position:relative;transition:transform .25s,box-shadow .25s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.step-num{
+  width:2.4rem;height:2.4rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;margin-bottom:1rem;
+}
+.step h3{margin:0 0 .5rem;font-size:1.06rem;color:var(--brand-dark);}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+/* Stories */
+.stories{background:var(--white);}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem;}
+.story{
+  border-radius:var(--radius);overflow:hidden;background:var(--bg);border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.story:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+.story img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.story-inner{padding:1.2rem 1.25rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
+.story-inner h3{margin:0;font-size:1.08rem;}
+.story-inner p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+.story-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.7rem;}
+.author-info{
+  display:flex;align-items:center;gap:.55rem;cursor:pointer;border:0;background:none;padding:0;
+  font-size:.86rem;color:var(--brand-dark);font-weight:700;text-align:left;
+}
+.author-info:hover{color:var(--accent);text-decoration:underline;}
+.avatar{width:1.9rem;height:1.9rem;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:800;}
+.save-btn{
+  border:1.5px solid var(--line);background:var(--white);color:var(--ink-soft);
+  border-radius:999px;padding:.3rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.save-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.save-btn.is-saved{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* News */
+.news{background:var(--bg);}
+.news-list{display:grid;gap:1.1rem;}
+.news-item{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.4rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:center;
+  transition:box-shadow .25s,transform .25s,border-color .25s;
+}
+.news-item:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:var(--brand-light);}
+.news-date{
+  background:var(--brand-light);color:var(--brand-dark);border-radius:12px;
+  padding:.6rem .8rem;text-align:center;font-weight:800;line-height:1.15;min-width:4.4rem;
+}
+.news-date small{display:block;font-size:.7rem;font-weight:600;color:var(--ink-soft);}
+.news-item h3{margin:0 0 .25rem;font-size:1.02rem;}
+.news-item p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.news-more{font-size:.86rem;font-weight:700;color:var(--brand-dark);white-space:nowrap;}
+.news-more:hover{color:var(--accent);}
+
+/* FAQ */
+.faq{background:var(--white);}
+.faq-list{max-width:52rem;margin:0 auto;display:grid;gap:.9rem;}
+.faq-item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-dark);}
+.faq-q .chev{color:var(--brand);transition:transform .25s;font-size:1.1rem;flex:0 0 auto;}
+.faq-item.is-open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem;
+  font-size:.94rem;color:var(--ink-soft);
+}
+.faq-item.is-open .faq-a{max-height:26rem;padding:0 1.15rem 1.1rem;}
+
+/* Join */
+.join{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:0;
+}
+.join-inner{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+.join h2{font-size:clamp(1.5rem,2.8vw,2.05rem);margin:0 0 1rem;color:#fff;}
+.join p{color:rgba(255,255,255,.9);margin:0 0 1.4rem;}
+.form-field{display:flex;gap:.7rem;flex-wrap:wrap;}
+.form-field input{
+  flex:1;min-width:12rem;padding:.85rem 1.15rem;border-radius:999px;border:0;
+  font-size:.98rem;color:var(--ink);
+}
+.form-field input:focus{outline:3px solid #ffd9cd;outline-offset:1px;}
+.form-msg{font-size:.88rem;margin-top:.7rem;color:#ffe2d7;min-height:1.2rem;}
+.join-points{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;}
+.join-points li{display:flex;gap:.75rem;align-items:flex-start;font-size:.96rem;color:rgba(255,255,255,.92);}
+.join-points li strong{color:#ffe2d7;}
+.join-points li::before{content:"✓";flex:0 0 auto;color:#ffe2d7;font-weight:800;}
+
+/* Footer */
+.site-footer{background:#12211f;color:rgba(255,255,255,.78);padding:3rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .9rem;}
+.site-footer p{font-size:.9rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;}
+.site-footer ul a{color:rgba(255,255,255,.78);font-size:.9rem;}
+.site-footer ul a:hover{color:#ffe2d7;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  font-size:.84rem;color:rgba(255,255,255,.6);
+}
+.footer-tools{display:flex;gap:.7rem;flex-wrap:wrap;}
+.tool-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+  border-radius:999px;padding:.4rem .95rem;font-size:.82rem;cursor:pointer;transition:background .2s;
+}
+.tool-btn:hover{background:rgba(255,255,255,.22);}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,transform .2s;
+  z-index:70;
+}
+.to-top.is-show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.2rem);
+  background:#12211f;color:#fff;padding:.75rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:all .3s;z-index:90;
+}
+.toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,33,31,.55);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:100;
+}
+.modal-mask.is-show{opacity:1;visibility:visible;}
+.modal{
+  background:var(--white);border-radius:var(--radius);max-width:26rem;width:100%;padding:1.8rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(12px);transition:transform .25s;
+}
+.modal-mask.is-show .modal{transform:translateY(0);}
+.modal h3{margin:0 0 .8rem;font-size:1.15rem;color:var(--brand-dark);}
+.modal p{margin:0 0 1.1rem;font-size:.94rem;color:var(--ink-soft);}
+.modal-close{
+  background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+  font-weight:700;cursor:pointer;font-size:.95rem;
+}
+.modal-close:hover{background:var(--brand-dark);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .about-grid,.join-inner{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:.98rem;}
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 0;
+  }
+  .main-nav.is-open{display:block;}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 1rem;}
+  .main-nav li{border-bottom:1px solid var(--line);}
+  .main-nav li:last-child{border-bottom:0;}
+  .main-nav a{display:block;padding:.8rem .2rem;}
+  .nav-cta{text-align:center;margin:.6rem 0;}
+  .hero{padding:3.6rem 0 3rem;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  section{padding:3.2rem 0;}
+  .news-item{grid-template-columns:auto 1fr;gap:1rem;}
+  .news-more{grid-column:1 / -1;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr;}
+  .header-inner{gap:.5rem;}
+  .logo{font-size:1.15rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="人人爱 首页">
+      <span class="logo-mark" aria-hidden="true">爱</span>
+      <span>人人爱</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于人人爱</a></li>
+        <li><a href="#programs">公益项目</a></li>
+        <li><a href="#stories">暖心故事</a></li>
+        <li><a href="#news">社区动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#join">加入人人爱</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">城市公益互助社区 · 2026</span>
+        <h1 id="hero-title">人人爱，让每一次<span>顺手善意</span>都落到实处</h1>
+        <p>人人爱是一个连接社区居民、志愿者与爱心商户的公益互助平台。我们把零散的爱心变成可持续的行动：从一顿热饭、一次陪伴，到一条街的清洁与安全，人人爱陪你把手边的小事做成城市的暖意。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#programs">浏览人人爱公益项目</a>
+          <a class="btn btn-ghost" href="#join">成为人人爱志愿者</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="人人爱公益数据概览">
+        <h2>人人爱社区最新概况</h2>
+        <div class="hero-stats">
+          <div><strong>128</strong><small>人人爱公益项目</small></div>
+          <div><strong>5,600+</strong><small>注册人人爱志愿者</small></div>
+          <div><strong>42</strong><small>合作街道与社区</small></div>
+          <div><strong>9.7万</strong><small>累计爱心服务时长</small></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=1000&q=70" alt="人人爱志愿者在社区广场整理捐赠物资" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow">关于人人爱</span>
+          <h2 id="about-title">人人爱，是一种城市里持续发生的互助关系</h2>
+          <p>人人爱从社区出发，相信公益不必宏大。我们把居民的真实需要整理成清晰、可参与的公益项目，让每一位想做好事的人，都能在人人爱找到离家最近的那一件事：也许是一次探访，也许是一场旧物循环，也许只是替邻居取一次药。</p>
+          <p>人人爱坚持透明与陪伴。每个公益项目都公开进度与反馈，志愿服务记录在人人爱档案中留存，爱心商户的物资去向也可以被追踪。我们希望人人爱不只是一次活动，而是一种稳定、可靠的社区互助习惯。</p>
+          <ul class="fact-list">
+            <li>人人爱项目由社区工作者、志愿者与爱心商户共同发起，按季度公开进展。</li>
+            <li>人人爱志愿服务支持线上报名与现场签到，服务时长自动累计。</li>
+            <li>人人爱设有爱心商户联盟，提供物资、场地与专业技能的定向支持。</li>
+            <li>人人爱为新手志愿者提供入门指引，第一次参与也会有同伴带队。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs" aria-labelledby="programs-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">公益项目</span>
+        <h2 id="programs-title">正在招募的人人爱公益项目</h2>
+        <p>按类别筛选，看看哪一个人人爱项目离你更近。点击爱心可以为项目点赞，点赞数会实时变化。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="项目类别筛选">
+        <button class="filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-filter="meal" aria-pressed="false">助餐陪伴</button>
+        <button class="filter-btn" data-filter="env" aria-pressed="false">环境清洁</button>
+        <button class="filter-btn" data-filter="study" aria-pressed="false">儿童课堂</button>
+        <button class="filter-btn" data-filter="shop" aria-pressed="false">爱心商户</button>
+      </div>
+
+      <div class="card-grid" id="programGrid">
+        <article class="card" data-cat="meal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者为独居老人准备热餐" loading="lazy">
+            <span class="card-tag">助餐陪伴</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱暖食堂：独居老人热餐配送</h3>
+            <p>每周一至周五中午，人人爱志愿者将合作厨房的热饭送到社区独居老人手中，并完成一次简短问候。</p>
+            <div class="card-meta">
+              <small>每周 12 个名额</small>
+              <button class="like-btn" data-likes="86" aria-label="为暖食堂项目点赞">♡ <span>86</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70" alt="人人爱儿童课堂里孩子们在志愿者指导下画画" loading="lazy">
+            <span class="card-tag">儿童课堂</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱四点半课堂</h3>
+            <p>放学后到家长下班前的时间，孩子们在社区活动室完成作业、阅读和手工，人人爱志愿者轮流陪伴。</p>
+            <div class="card-meta">
+              <small>周末下午 · 社区活动室</small>
+              <button class="like-btn" data-likes="124" aria-label="为四点半课堂点赞">♡ <span>124</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="env">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者在河岸步道捡拾垃圾" loading="lazy">
+            <span class="card-tag">环境清洁</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱清河行动</h3>
+            <p>沿社区河道步道开展垃圾分类捡拾与环保提示牌维护，人人爱提供工具、手套与饮用水。</p>
+            <div class="card-meta">
+              <small>每周六上午 · 2 小时</small>
+              <button class="like-btn" data-likes="73" aria-label="为清河行动点赞">♡ <span>73</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="shop">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=70" alt="人人爱爱心商户在门店内为顾客打包捐赠物资" loading="lazy">
+            <span class="card-tag">爱心商户</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱爱心商户联盟</h3>
+            <p>社区周边的面包店、书店、理发店与便利店加入人人爱联盟，按约定捐赠当日余量或提供公益时段。</p>
+            <div class="card-meta">
+              <small>已入驻 64 家商户</small>
+              <button class="like-btn" data-likes="58" aria-label="为爱心商户联盟点赞">♡ <span>58</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="meal">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者陪社区老人散步聊天" loading="lazy">
+            <span class="card-tag">助餐陪伴</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱每周陪伴一小时</h3>
+            <p>与社区独居老人结对，每周上门聊天、代购、读报或协助完成一次线上就医预约，人人爱提供培训与结对记录。</p>
+            <div class="card-meta">
+              <small>长期结对 · 可线上报名</small>
+              <button class="like-btn" data-likes="97" aria-label="为每周陪伴一小时点赞">♡ <span>97</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="env">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者把可回收物分类装袋" loading="lazy">
+            <span class="card-tag">环境清洁</span>
+          </div>
+          <div class="card-body">
+            <h3>人人爱旧物循环站</h3>
+            <p>每月一次的旧物交换与回收日，衣物、书籍与玩具经过整理后送往需要的人手中，剩余物资进入循环再利用。</p>
+            <div class="card-meta">
+              <small>每月首个周日</small>
+              <button class="like-btn" data-likes="64" aria-label="为旧物循环站点赞">♡ <span>64</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Steps -->
+  <section class="steps" id="steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">参与方式</span>
+        <h2 id="steps-title">三步加入人人爱志愿服务</h2>
+        <p>先在下方搜索框里找一找身边有人人爱吗，输入社区名称或项目名称即可过滤。</p>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label for="searchInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">搜索人人爱项目或社区</label>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜索社区名称、公益项目或活动类型" autocomplete="off">
+        <p class="search-hint" id="searchHint">支持关键词：清河、暖食堂、课堂、旧物、商户</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>注册人人爱志愿者</h3>
+          <p>填写昵称、联系方式与可服务时段，人人爱会根据你的时间和擅长领域推荐合适的公益项目。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>报名并接受指引</h3>
+          <p>选择项目后即可报名，系统会发送集合时间与地点。首次参与由人人爱同伴带队，全程有说明。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>积累人人爱服务记录</h3>
+          <p>完成服务后签到确认，时长与反馈进入个人档案，可生成人人爱志愿证明用于学校或单位需要。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="stories" id="stories" aria-labelledby="stories-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">暖心故事</span>
+        <h2 id="stories-title">人人爱志愿者讲述的真实日常</h2>
+        <p>点击作者头像可以查看志愿者信息；点击收藏会把故事保存到你的清单里。</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者在社区厨房分装热餐" loading="lazy">
+          <div class="story-inner">
+            <h3>一锅汤的温度，够走完三层楼</h3>
+            <p>加入人人爱之前，陈阿姨以为自己已经退休到无事可做。现在她每周三提着保温桶走三层楼，给九位老人送餐。她说，电梯坏了那天，她第一次觉得自己被需要。</p>
+            <div class="story-foot">
+              <button class="author-info" data-name="陈月华" data-role="人人爱暖食堂志愿者 · 服务 214 小时" data-note="负责周三热餐配送，习惯在每份饭里多放一勺汤。">
+                <span class="avatar" aria-hidden="true">陈</span>陈月华
+              </button>
+              <button class="save-btn" aria-label="收藏这个故事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者在社区课堂陪孩子阅读" loading="lazy">
+          <div class="story-inner">
+            <h3>四点半以后，活动室的灯亮着</h3>
+            <p>大学生林一凡在人人爱四点半课堂做了整整一学期。他发现孩子们最缺的往往不是作业辅导，而是有人耐心听完他说完一句话。现在他把这件事写进了课程笔记。</p>
+            <div class="story-foot">
+              <button class="author-info" data-name="林一凡" data-role="人人爱四点半课堂志愿者 · 服务 96 小时" data-note="负责阅读陪伴与手工课，擅长把安静的孩子带进活动。">
+                <span class="avatar" aria-hidden="true">林</span>林一凡
+              </button>
+              <button class="save-btn" aria-label="收藏这个故事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=70" alt="人人爱志愿者与爱心商户一起整理捐赠物品" loading="lazy">
+          <div class="story-inner">
+            <h3>面包店的最后一炉，有了去处</h3>
+            <p>街角面包店老板周师傅加入人人爱爱心商户联盟后，每天傍晚把当日余量交给附近的人人爱站点。他说，过去只能丢掉，现在这些面包会变成第二天早餐。</p>
+            <div class="story-foot">
+              <button class="author-info" data-name="周明远" data-role="人人爱爱心商户联盟成员 · 合作 3 年" data-note="经营社区面包店，坚持每日余量捐赠与公益时段。">
+                <span class="avatar" aria-hidden="true">周</span>周明远
+              </button>
+              <button class="save-btn" aria-label="收藏这个故事">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="news" id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区动态</span>
+        <h2 id="news-title">人人爱近期公告与活动预告</h2>
+        <p>人人爱每两周更新一次社区公益活动安排，报名通道通常在活动前五天开放。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">12<small>12月</small></div>
+          <div>
+            <h3>人人爱第三季度公益项目进展公开</h3>
+            <p>暖食堂、四点半课堂与旧物循环站三个项目完成季度结算，物资去向与服务人次已在人人爱站点公示。</p>
+          </div>
+          <a class="news-more" href="#programs">查看项目 →</a>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date">08<small>12月</small></div>
+          <div>
+            <h3>人人爱清河行动冬季招募开启</h3>
+            <p>冬季河道步道清理改在下午时段进行，人人爱为参与者准备热水与防风手套，本周六集合点设在东岸入口。</p>
+          </div>
+          <a class="news-more" href="#join">报名参与 →</a>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date">03<small>12月</small></div>
+          <div>
+            <h3>人人爱新增两家社区共建站点</h3>
+            <p>两家街道活动空间正式接入人人爱，周边居民可以在更近的距离完成志愿者注册、物资交接与活动签到。</p>
+          </div>
+          <a class="news-more" href="#about">了解站点 →</a>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date">27<small>11月</small></div>
+          <div>
+            <h3>人人爱志愿者培训：如何与老人好好聊天</h3>
+            <p>培训围绕陪伴节奏、倾听方式与突发情况应对展开，适合准备参加人人爱助餐陪伴项目的新志愿者。</p>
+          </div>
+          <a class="news-more" href="#faq">培训说明 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于人人爱的常见疑问</h2>
+        <p>点击问题即可展开答案，更多细节可到人人爱站点向工作人员咨询。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">人人爱志愿者有年龄要求吗？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>人人爱面向 16 周岁以上居民开放报名。未满 18 周岁的参与者需由监护人陪同或提供书面同意，参与部分陪伴类项目时会有人人爱同伴同行。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">参加人人爱活动需要付费吗？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>不需要。人人爱所有公益项目均不向志愿者收取费用。活动所需的物资、工具与保险由人人爱合作方与爱心商户承担，参与者只需按时到场。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">人人爱服务时长如何认定？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>完成活动后由领队统一签到确认，系统按实际服务时段记录并写入人人爱档案。若现场出现临时调整，可在活动结束后三天内向人人爱工作人员提交补充说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">居民如何在人人爱发起帮助需求？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>可在人人爱站点登记需求，也可通过社区工作人员转交。人人爱会在一个工作日内完成初步核实，再根据需求类型匹配对应项目或安排志愿者回访。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">爱心商户加入人人爱需要准备什么？<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>商户只需说明可提供的物资、场地或公益时段，并与人人爱签订一份简明合作说明。人人爱会为联盟商户提供统一标识与年度公示，方便居民识别。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="container join-inner">
+      <div>
+        <h2 id="join-title">把名字写进人人爱，下一次活动见</h2>
+        <p>留下你的邮箱，人人爱会把本周可报名的项目与集合信息发给你。我们尊重每一次转发与参与，也尊重每一位居民的安静选择。</p>
+        <form id="joinForm" novalidate>
+          <div class="form-field">
+            <label for="joinEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">邮箱地址</label>
+            <input id="joinEmail" type="email" placeholder="输入你的邮箱，接收人人爱活动通知" required>
+            <button class="btn btn-primary" type="submit">提交</button>
+          </div>
+          <p class="form-msg" id="joinMsg" role="status"></p>
+        </form>
+      </div>
+      <ul class="join-points">
+        <li><strong>就近参与：</strong>人人爱优先推荐步行 15 分钟内的社区项目。</li>
+        <li><strong>有同伴带：</strong>首次参与统一安排领队，新手不必担心流程。</li>
+        <li><strong>看得见的反馈：</strong>每次服务后都能在人人爱档案里看到记录与感谢。</li>
+        <li><strong>可告别的参与：</strong>人人爱不设强制时长，忙的时候暂停，闲下来再来。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>人人爱</h3>
+        <p>人人爱是扎根城市的公益互助社区，连接居民、志愿者与爱心商户，让日常善意有清晰的落点。</p>
+        <p>服务时间：周一至周六 09:00–18:00</p>
+      </div>
+      <div>
+        <h3>人人爱栏目</h3>
+        <ul>
+          <li><a href="#about">关于人人爱</a></li>
+          <li><a href="#programs">公益项目</a></li>
+          <li><a href="#stories">暖心故事</a></li>
+          <li><a href="#news">社区动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与人人爱</h3>
+        <ul>
+          <li><a href="#join">志愿者注册</a></li>
+          <li><a href="#programs">项目报名</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">活动预告</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>人人爱联系方式</h3>
+        <ul>
+          <li>公益热线：400-216-8866</li>
+          <li>邮箱：hello@renrenai.example</li>
+          <li>办公地址：社区公益服务中心二层</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 人人爱公益互助社区 · 保留所有权利</span>
+      <div class="footer-tools">
+        <button class="tool-btn" id="copyLink">复制本页链接</button>
+        <button class="tool-btn" id="shareBtn">分享人人爱</button>
+        <button class="tool-btn" id="reportBtn">意见反馈</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+    <button class="modal-close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "人人爱",
+  "alternateName": "人人爱公益互助社区",
+  "url": "https://www.renrenai.example/",
+  "description": "人人爱是面向城市的公益互助社区，连接志愿者、街道与爱心商户，提供人人爱公益项目、志愿服务报名与暖心故事。",
+  "foundingDate": "2019-04-12",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "400-216-8866",
+    "availableLanguage": "Chinese"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "社区公益服务中心",
+    "addressRegion": "本市"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "人人爱",
+  "url": "https://www.renrenai.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.renrenai.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2200);
+  }
+
+  /* Modal */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalMask.classList.add('is-show');
+  }
+  function closeModal(){ modalMask.classList.remove('is-show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 项目类别筛选 */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#programGrid .card');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      showToast('已筛选出 ' + shown + ' 个人人爱项目');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'),10);
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('is-liked');
+      if(liked){
+        span.textContent = base + 1;
+        btn.firstChild.nodeValue = '♥ ';
+        showToast('感谢你为人人爱项目点赞');
+      } else {
+        span.textContent = base;
+        btn.firstChild.nodeValue = '♡ ';
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('is-saved');
+      if(saved){
+        btn.textContent = '★ 已收藏';
+        showToast('已加入你的人人爱收藏清单');
+      } else {
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }
+    });
+  });
+
+  /* 作者信息弹窗 */
+  document.querySelectorAll('.author-info').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal(btn.getAttribute('data-name'),
+        btn.getAttribute('data-role') + '　' + btn.getAttribute('data-note'));
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var grid = document.getElementById('programGrid');
+  var emptyEl = document.createElement('div');
+  emptyEl.className = 'empty-state';
+  emptyEl.textContent = '没有找到匹配的人人爱项目，换个关键词试试，例如“清河”或“课堂”。';
+  emptyEl.style.display = 'none';
+  grid.parentNode.insertBefore(emptyEl, grid.nextSibling);
+
+  searchInput.addEventListener('input', function(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var match = !q || text.indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    if(q){
+      searchHint.textContent = shown ? ('找到 ' + shown + ' 个与“' + q + '”相关的人人爱项目') : '未找到相关项目，可尝试更短的关键词';
+    } else {
+      searchHint.textContent = '支持关键词：清河、暖食堂、课堂、旧物、商户';
+    }
+    emptyEl.style.display = shown ? 'none' : 'block';
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 加入表单 */
+  var joinForm = document.getElementById('joinForm');
+  var joinEmail = document.getElementById('joinEmail');
+  var joinMsg = document.getElementById('joinMsg');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = joinEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(ok){
+      joinMsg.textContent = '已收到，人人爱会在活动开放报名时通知你。';
+      joinEmail.value = '';
+      showToast('提交成功，欢迎加入人人爱');
+    } else {
+      joinMsg.textContent = '请输入正确的邮箱地址，例如 name@example.com。';
+      joinEmail.focus();
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    openModal('分享人人爱', '把这段链接发给朋友，邀请他一起加入人人爱公益项目：' + location.href);
+  });
+
+  /* 反馈 */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('意见反馈', '感谢你关注人人爱。若项目信息有误或有更好的社区建议，可拨打公益热线 400-216-8866，或发送邮件至 hello@renrenai.example。');
+  });
+
+  /* 回顶 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){
+      toTop.classList.add('is-show');
+    } else {
+      toTop.classList.remove('is-show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+  </html>
